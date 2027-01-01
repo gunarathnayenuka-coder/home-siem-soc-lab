@@ -1,0 +1,28 @@
+{
+  "SIEM-001": {
+    "title": "SSH Brute-Force Attack Detected",
+    "severity": "HIGH",
+    "mitre_id": "T1110.001",
+    "threshold": 10,
+    "window_seconds": 120,
+    "description": "Triggers when a single source IP exceeds 10 failed SSH authentication attempts within 120 seconds."
+  },
+  "SIEM-002": {
+    "title": "Successful Login Following Brute-Force Attack",
+    "severity": "CRITICAL",
+    "mitre_id": "T1078",
+    "description": "Triggers when a source IP previously flagged for brute-force successfully authenticates via SSH."
+  },
+  "SIEM-003": {
+    "title": "Suspicious Privilege Escalation / Remote Script Fetch via Sudo",
+    "severity": "CRITICAL",
+    "mitre_id": "T1548.003",
+    "indicators": ["curl ", "wget ", "/etc/shadow", "chmod +s", "linpeas", "linper"]
+  },
+  "SIEM-004": {
+    "title": "Web Application SQLi / Path Traversal Probe",
+    "severity": "HIGH",
+    "mitre_id": "T1190",
+    "indicators": ["union+select", "' or 1=1", "../", "/etc/passwd", "%2e%2e%2f", "sleep("]
+  }
+}
